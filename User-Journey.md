@@ -79,7 +79,7 @@ Uses a centralized composable for API communication
 # Donor Management
 
 ## View Donors Page
-Location:** pages/donations/donors.vue**
+Location: **pages/donations/donors.vue**
 User Journey:
 
 User navigates to Donations > View Donors

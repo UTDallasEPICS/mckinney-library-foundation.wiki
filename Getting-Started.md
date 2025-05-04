@@ -14,6 +14,7 @@ A sample `.env` entry is:
 ```env
 DATABASE_URL="your_database_connection_string"
 ```
+# Replace this with your actual database connection string
 
 **User runs the application locally using `npm run dev`.**
 

@@ -1,6 +1,4 @@
 ### Getting Started  
-Jump to bottom
-Nihal Paul edited this page on May 4, 2025 · 1 revision
 
 **User installs the necessary dependencies for local development.**
 

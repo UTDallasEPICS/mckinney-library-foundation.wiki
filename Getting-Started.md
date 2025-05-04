@@ -14,27 +14,26 @@ A sample `.env` entry is:
 ```env
 DATABASE_URL="your_database_connection_string"
 
-User runs the application locally using npm run dev.
+**User runs the application locally using `npm run dev`.**
 
-User accesses the project at http://localhost:3000 in a browser.
+**User accesses the project at `http://localhost:3000` in a browser.**
 
-⸻
+---
 
-Pages involved:
-	•	Project root: mckinney-library-nuxt-app/
-	•	Config: nuxt.config.ts, .env
-	•	Entry point: app.vue
+### Pages involved:
+- Project root: `mckinney-library-nuxt-app/`
+- Config: `nuxt.config.ts`, `.env`
+- Entry point: `app.vue`
 
-⸻
+---
 
-User roles:
-
-Any team member contributing to development should follow this setup.
+### User roles:
+Any team member contributing to development should follow this setup.  
 There are no role-based restrictions for getting started locally.
 
-⸻
+---
 
-Notes:
-	•	Node.js v18+ is required.
-	•	Ensure Prisma migrations have been applied if you’re working with a local database.
-	•	If issues occur with dependencies or the dev server, delete node_modules and package-lock.json and reinstall.
+### Notes:
+- Node.js v18+ is required.
+- Ensure Prisma migrations have been applied if you’re working with a local database.
+- If issues occur with dependencies or the dev server, delete `node_modules` and `package-lock.json` and reinstall.

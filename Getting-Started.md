@@ -14,6 +14,7 @@ A sample `.env` entry is:
 ```env
 DATABASE_URL="your_database_connection_string"
 
+
 **User runs the application locally using `npm run dev`.**
 
 **User accesses the project at `http://localhost:3000` in a browser.**

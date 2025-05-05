@@ -9,7 +9,7 @@ DATABASE_URL="file:./dev.db"
 **User installs Prisma CLI (if not already installed):**
 
 ```bash
-npm install prisma --save-dev
+npm install prisma --save-dev  
 npx prisma
 ```
 
@@ -33,21 +33,24 @@ npx prisma studio
 ```
 ---
 
-### Pages involved:
+### Pages Involved
+
 - `prisma/schema.prisma`
 - `migrations/` folder
 - `.env`
-- `server/api/` endpoints connected to DB
+- `server/api/` endpoints
 
 ---
 
-### User roles:
-Only team members working on backend or database logic need to run migrations or inspect schema.
+### User Roles
+
+Only team members working on backend/database logic should run migrations or inspect schema.
 
 ---
 
-### Notes:
-- Make sure the `DATABASE_URL` is correct for your local file path (default: `file:./dev.db`)
-- Edit `schema.prisma` to update your database structure before migrating.
-- Use Prisma Studio to verify test data or inspect changes.
-- Do **not** commit your `.env` or `dev.db` to version control.
+### Notes
+
+- Ensure `DATABASE_URL` matches your environment (local vs production).
+- Prisma uses `schema.prisma` as source of truth.
+- Avoid pushing `.env` or local DB credentials.
+- Prisma Studio is useful for manual testing.

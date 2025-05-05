@@ -34,7 +34,7 @@ Important Fields:
 
 InvitationCreationDate, InvitationExpirationDate.
 
-Role Permissions Table
+### Role Permissions Table
 
 Purpose: Defines different role-based permissions.
 

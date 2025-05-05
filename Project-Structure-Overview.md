@@ -1,8 +1,10 @@
+### Project Structure Overview
+
 **User opens the root directory of the project: `mckinney-library-nuxt-app/`.**
 
 **User reviews the key folders that define the structure of the Nuxt application.**
 
-**User becomes familiar with where to find and edit frontend, backend, and config logic.**
+**User knows where to find and edit frontend, backend, and config logic.**
 
 ---
 

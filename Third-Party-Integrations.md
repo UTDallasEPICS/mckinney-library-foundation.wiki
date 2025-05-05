@@ -36,13 +36,6 @@ This project uses several third-party tools and libraries to manage authenticati
 
 ---
 
-### 🧪 Postman (Optional)
-
-- **Purpose**: Used to test backend API endpoints during development.
-- **Usage**: Helps developers verify responses and debug edge cases before hooking into frontend logic.
-
----
-
 ### Notes
 
 - These tools should be installed or configured before starting local development.

@@ -1,54 +1,88 @@
-# Workflow: Adding a New Grant
+# 📝 Workflow: Adding a New Grant
 
 **Goal:** To create a new grant record in the system, including contact information and details about the grant request/award.
 
-**User Role(s):** (Specify which roles can perform this, e.g., Editor, Admin, Finance) *[TODO: Verify correct roles based on permissions setup]*
+**User Role(s):** Main Admin, Admin, Editor  
+*Users with these roles should be able to add new grants. Role restrictions should be enforced at both the UI and API layers.*
 
 ---
 
-## Pages Involved
-
-* `/grants` (Grants List page)
-* `/grants/add` (Add Grant page - *Note: Or potentially an "Add Grant" modal launched from the `/grants` page*)
-
----
-
-## Workflow Steps
-
-1.  **Navigate to Grants:** From the main application interface, the user navigates to the "Grants" section, loading the `/grants` page which displays the list of existing grants.
-2.  **Initiate Add Grant:** The user clicks the "Add Grant" button (or similar action element) on the `/grants` page.
-3.  **Load Form:** The application presents the "Add Grant" form. This might be by navigating to the `/grants/add` page or by opening a modal window.
-4.  **Enter Grant Details:** The user fills out the form fields. Key required information includes:
-    * **Contact Info:** First Name, Last Name (*required*). Organization Name, Email, Phone, Address are optional but recommended.
-    * **Grant Request:** Monetary Amount Requested, Non-Monetary Amount Requested (*required*).
-    * **Grant Details:** Allocation Purpose, Proposal Date, Status (*required*).
-    * Optional fields like Amount Received (Monetary/Non-Monetary), Amount Spent, Award Date, Start Date, Expiration Date, Board Member Contact (User ID), and Notes can also be entered.
-5.  **Submit Form:** The user clicks the "Submit" or "Add Grant" button.
-6.  **Data Processing:**
-    * Client-side validation (within the component/composable) checks for required fields.
-    * If validation passes, the `addGrant` function in the `useGrants` composable sends the data to the `POST /api/grants` backend endpoint.
-    * The backend API endpoint validates required fields again, creates the associated `contactInfo` record, creates the `grants` record in the database, and links them.
-7.  **Outcome (Success):**
-    * The API responds with success.
-    * The `addGrant` function in the composable typically triggers `fetchGrants` to refresh the grants list data.
-    * The user is usually redirected back to the main Grants list page (`/grants`).
-    * (Optional) A success notification message might be displayed briefly.
-8.  **Outcome (Failure):**
-    * If validation fails (client or server-side) or a database error occurs, the API responds with an error.
-    * The `error` ref in the `useGrants` composable is updated.
-    * An error message is displayed to the user, typically on or near the form.
-    * The user remains on the "Add Grant" form/modal to correct the input.
+## 📄 Pages Involved
+- `/grants` — Grants List page
+- `/grants/add` — Add Grant page  
+  *(or possibly a modal triggered from `/grants`)*
 
 ---
 
-## Key Data Fields Captured
+## 🧭 Workflow Steps
 
-* **Contact Info:** `firstName`, `lastName`, `organizationName`, `email`, `phoneNumber`, `address`, `contactNotes`
-* **Grant Info:** `monetaryAmountRequested`, `nonmonetaryAmountRequested`, `monetaryAmountReceived`, `nonmonetaryAmountReceived`, `monetaryAmountSpent`, `allocatedFor`, `proposalDate`, `awardDate`, `startDate`, `expirationDate`, `status`, `boardMemberID`, `grantNotes`
+1. **Navigate to Grants:**  
+   User navigates to the **Grants** tab (`/grants`) to view the current list of grants.
+
+2. **Click "Add Grant":**  
+   User clicks the **Add Grant** button.
+
+3. **Grant Form Loads:**  
+   Either a dedicated `/grants/add` page or a modal appears with the grant form.
+
+4. **Fill Out Form:**  
+   User completes the form:
+   - **Contact Info:**  
+     - First Name *(required)*  
+     - Last Name *(required)*  
+     - Organization Name  
+     - Email  
+     - Phone Number  
+     - Address  
+   - **Grant Request Info:**  
+     - Monetary Amount Requested *(required)*  
+     - Non-Monetary Amount Requested *(required)*  
+     - Allocation Purpose *(required)*  
+     - Proposal Date *(required)*  
+     - Status *(required)*  
+   - **Optional Details:**  
+     - Monetary/Non-Monetary Amount Received  
+     - Amount Spent  
+     - Award Date  
+     - Start/End Dates  
+     - Board Member Contact  
+     - Notes
+
+5. **Submit the Form:**  
+   User clicks **Submit** or **Add Grant**.
+
+6. **Validation & Processing:**
+   - Client-side: Required fields checked via composables.
+   - Server-side: `POST /api/grants` endpoint validates and creates:
+     - Contact record
+     - Grant record
+     - Links them appropriately
+
+7. **On Success:**
+   - User redirected back to `/grants`
+   - Grant list is refreshed
+   - (Optional) Success toast shown
+
+8. **On Failure:**
+   - Validation or DB error triggers a response
+   - Error displayed near form
+   - User stays on form to make corrections
 
 ---
 
-## Notes
+## 🗂 Key Data Fields Captured
 
-* The `status` field should be set to an appropriate initial value (e.g., "Pending") upon creation.
-* The `lastEditorID` is automatically set by the backend based on the logged-in user performing the action.
+- `firstName`, `lastName`, `organizationName`
+- `email`, `phoneNumber`, `address`, `contactNotes`
+- `monetaryAmountRequested`, `nonmonetaryAmountRequested`
+- `monetaryAmountReceived`, `nonmonetaryAmountReceived`
+- `monetaryAmountSpent`, `allocatedFor`, `proposalDate`
+- `awardDate`, `startDate`, `expirationDate`, `status`
+- `boardMemberID`, `grantNotes`
+
+---
+
+## 📝 Notes
+
+- `status` should default to `"Pending"` upon creation
+- `lastEditorID` is auto-assigned by backend based on logged-in user

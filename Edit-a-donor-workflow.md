@@ -3,7 +3,7 @@
 **Goal:** To modify the contact information or other editable details associated with an existing donor record.
 
 **User Role(s):** Main Admin, Admin, Editor  
-*Users with these roles should be able to edit donors. Role enforcement should apply both in the UI and backend.*
+*Users with these roles should be able to edit donor records. Viewer roles should not have access to this functionality.*
 
 ---
 
@@ -17,38 +17,42 @@
 ## 🧭 Workflow Steps
 
 1. **Navigate to Donors:**  
-   User opens the **Donors** tab to view the list of all donors.
+   User navigates to the **Donors** tab, loading the `/donors` page.
 
-2. **Find the Donor:**  
-   User locates the donor they want to edit in the table.
+2. **Locate Donor:**  
+   User finds the donor record they wish to edit in the table.
 
 3. **Click Edit:**  
-   User clicks the **Edit** button in the corresponding row.
+   User clicks the **Edit** button next to the desired donor.
 
 4. **Load Edit Modal:**  
-   A modal opens with the donor’s current info pre-filled.
+   Modal opens with donor's existing contact and note fields pre-filled.
 
-5. **Update Donor Fields:**  
-   User modifies one or more fields — most often contact information or donor-specific fields like `lastContacted`.
+5. **Modify Donor Details:**  
+   Editable fields include:
+   - `firstName`, `lastName`
+   - `organizationName`, `email`, `phoneNumber`
+   - `address`, `contactNotes`
+   - `lastContacted`, `donorNotes`
 
-6. **Click Update:**  
-   User submits changes via the **Update** button.
+6. **Submit Update:**  
+   User clicks **Update** or **Save Changes**.
 
 7. **Data Processing:**
-   - Frontend composable validates inputs (e.g., proper email format)
-   - `useDonors` composable calls `PUT /api/donors/[id]`
-   - Backend updates the donor’s record and sets `lastEditorID`
+   - Client-side validation ensures proper input formatting (e.g., valid email)
+   - `updateDonor` in `useDonors` sends a `PUT` request to `/api/donors/[id]`
+   - Backend updates `contactInfo` and editable donor fields
+   - `lastEditorID` is set automatically based on the user
 
-8. **Success Outcome:**
-   - Donor info updates in DB
+8. **On Success:**
    - Modal closes
    - Donors list refreshes
-   - Optional success toast may appear
+   - Optional success notification may appear
 
-9. **Failure Outcome:**
-   - If validation or DB error occurs (e.g., duplicate email), an error is returned
-   - Error appears near the modal form
-   - User stays in modal to fix input
+9. **On Failure:**
+   - Validation or backend error (e.g., duplicate email) returns an error
+   - Error message appears inside modal
+   - User remains in modal to fix and resubmit
 
 ---
 
@@ -59,14 +63,15 @@ Editable Fields:
 - `email`, `phoneNumber`, `address`, `contactNotes`
 - `lastContacted`, `donorNotes`
 
-Read-Only/System-Managed Fields:
-- `donorID`, `contactInfoID`, `firstDonationDate`
-- `lastDonationDate`, `numDonations`, `lifetimeDonations`
+Read-Only/System Fields:
+- `donorID`, `contactInfoID`
+- `firstDonationDate`, `lastDonationDate`
+- `numDonations`, `lifetimeDonations`
 
 ---
 
 ## 📝 Notes
 
-- `lastEditorID` is set automatically based on logged-in user
-- Aggregate donation data is calculated based on actual donation records — not edited here
-- Contact changes may affect other related tables depending on `contactInfoID` reuse (currently not shared)
+- `lastEditorID` is updated automatically on the backend
+- Donation-related aggregates (`lifetimeDonations`, `numDonations`, `lastDonationDate`) are managed automatically when donations change
+- Updating contact information may impact other entities using the same `contactInfoID` (though current API logic scopes changes to donor edits only)

@@ -1,38 +1,32 @@
-**User ensures PostgreSQL is installed and running locally or on a remote host.**
+### Prisma & Database Setup
 
-**User creates or confirms access to a PostgreSQL database instance.**
-
-**User updates the `.env` file with the correct `DATABASE_URL`.**
+**User ensures the `.env` file includes a valid `DATABASE_URL` for the local SQLite database.**
 
 ```env
-DATABASE_URL="postgresql://username:password@localhost:5432/mckinney_library?schema=public"
-```
+DATABASE_URL="file:./dev.db"
 
 **User installs Prisma CLI (if not already installed):**
 
 ```bash
 npm install prisma --save-dev
 npx prisma
-```
 
-**User runs `npx prisma generate` to create the client from the schema.**
+**User runs `npx prisma generate` to create the Prisma client from the schema.**
 
-**User runs `npx prisma migrate dev --name init` to apply migrations to the local database.**
+**User runs `npx prisma migrate dev --name init` to apply schema changes and create the SQLite database.**
 
-- This will create tables defined in `schema.prisma`
-- It may also seed the database if a `seed.ts` file is configured
+- This will create `dev.db` in the project directory
+- If a `seed.ts` script exists, it will populate initial data
 
-**User can introspect an existing DB schema using:**
+**User can introspect an existing database schema using:**
 
 ```bash
 npx prisma db pull
-```
 
 **User can open Prisma Studio to browse and edit data visually:**
 
 ```bash
 npx prisma studio
-```
 
 ---
 
@@ -50,7 +44,7 @@ Only team members working on backend or database logic need to run migrations or
 ---
 
 ### Notes:
-- Make sure `DATABASE_URL` points to the correct environment (local vs. production).
-- Prisma uses the schema file (`schema.prisma`) as the source of truth — edit that first before migrating.
-- Prisma Studio is helpful for manually testing new fields or debugging.
-- Avoid committing `.env` files or pushing local DB URLs.
+- Make sure the `DATABASE_URL` is correct for your local file path (default: `file:./dev.db`)
+- Edit `schema.prisma` to update your database structure before migrating.
+- Use Prisma Studio to verify test data or inspect changes.
+- Do **not** commit your `.env` or `dev.db` to version control.

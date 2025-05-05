@@ -4,12 +4,14 @@
 
 ```env
 DATABASE_URL="file:./dev.db"
+```
 
 **User installs Prisma CLI (if not already installed):**
 
 ```bash
 npm install prisma --save-dev
 npx prisma
+```
 
 **User runs `npx prisma generate` to create the Prisma client from the schema.**
 
@@ -22,12 +24,13 @@ npx prisma
 
 ```bash
 npx prisma db pull
+```
 
 **User can open Prisma Studio to browse and edit data visually:**
 
 ```bash
 npx prisma studio
-
+```
 ---
 
 ### Pages involved:

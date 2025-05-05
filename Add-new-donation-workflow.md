@@ -1,13 +1,27 @@
-1. User navigates to the "Donations" tab.
-2. User clicks the "Add Donation" subtab.
-3. User fills out the donation form. There are 2 types of donations that can be added, ones for existing donors and for new donors:
-a. Existing: The user can start typing in existing donors in the database. They can then add a donation amount in monetary or non-monetary format. The user can then add the date of when the donation took place and the method used for it (card, check, cash, etc). 
-b. New: This is similar to existing except that the user can add their personal donor information like their name and phone number. There is also an Anonymous checkbox that, when clicked, adds the donor info anonymously to the database.
-4. User clicks "Submit" to add the donation to the database.
-5. User is redirected back to the donations list.
+## Add New Donation Workflow
 
-Pages involved:
-pages/donations/add.vue
+1. User navigates to the **"Donations"** tab.
+2. User clicks the **"Add Donation"** subtab.
+3. User fills out the donation form. There are two types of donations:
+   - **Existing Donor**:  
+     The user begins typing to search for a donor already in the database. They then fill in:
+     - Donation amount (monetary or non-monetary)
+     - Date of donation
+     - Donation method (e.g., card, check, cash)
+   - **New Donor**:  
+     Similar to the existing donor flow, but includes:
+     - Donor contact information (name, phone number)
+     - Optional **Anonymous** checkbox to save the donor anonymously
+4. User clicks **"Submit"** to add the donation to the database.
+5. User is redirected to the **donations list**.
 
-User roles:
-Main Admin, Admin, and Editor should be able to add new donations. A user with the role set to "Viewer" should not be able to add new donations. This has not been implemented yet.
+---
+
+### Pages involved:
+- `pages/donations/add.vue`
+
+---
+
+### User roles:
+- `Main Admin`, `Admin`, and `Editor` should be able to add new donations.
+- Users with the `Viewer` role **should not** be able to add donations. *(Note: this restriction has not been implemented yet.)*

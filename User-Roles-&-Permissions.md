@@ -1,50 +1,58 @@
-**User roles are assigned upon account creation or by an admin through the user management system.**
+# 🔐 User Roles & Permissions
 
-**User roles determine access to features such as viewing, editing, adding, or deleting records.**
-
-**Roles are stored and enforced on both frontend (for hiding UI elements) and backend (for API protection).**
+**User roles are assigned upon account creation or by an admin through the user management system.**  
+**Roles determine access to features such as viewing, editing, adding, or deleting records.**  
+**Permissions are enforced on both the frontend (for hiding UI elements) and backend (for API protection).**
 
 ---
 
-### Defined Roles:
+## 👥 Defined Roles
 
-**Main Admin**  
-- Full access to all features, settings, and user management  
-- Can assign roles to others
+### 🟣 Main Admin
+- Full access to all features and settings
+- Can manage users and assign roles
+- Can perform all Admin and Editor actions
 
-**Admin**  
-- Can add/edit/delete donors, donations, grants  
-- Can view and manage user invitations  
-- Cannot change other users' roles
+### 🔵 Admin
+- Can add, edit, and delete donors, donations, and grants
+- Can view and manage user invitations
+- Cannot assign roles to other users
 
-**Editor**  
-- Can add or edit records (donors, donations, grants)  
+### 🟢 Editor
+- Can add and edit records (donors, donations, grants)
 - Cannot delete records or manage users
 
-**Viewer**  
-- Read-only access to donor and grant data  
-- Cannot add, edit, or delete anything  
-- Intended for auditing or observational access
+### 🟡 Viewer
+- Read-only access to donor and grant data
+- Cannot add, edit, or delete anything
+- Best for auditing or observation
 
 ---
 
-### Role Enforcement in the App:
+## 🛡️ Role Enforcement in the Application
 
-- Role info is included in the user object retrieved after login.
-- UI elements (e.g., Add buttons, Edit modals) are conditionally rendered based on role.
-- API endpoints check permissions before performing mutations.
-- Some permission checks are still TODO or WIP — tracked in issues.
-
----
-
-### Pages involved:
-- `server/api/users/` (role assignment logic)
-- `middleware/auth.ts`
-- Any page with edit/add/delete capabilities (e.g., `donations`, `grants`, `donors`)
+- User object includes `role` data after login
+- UI elements (e.g., "Add" buttons, "Edit" modals) are conditionally shown based on role
+- API endpoints verify roles before executing sensitive actions
+- Some role checks are still **in progress** — tracked as GitHub issues
 
 ---
 
-### Notes:
-- Roles are currently defined statically but can be extended using a role-permission matrix.
-- Consider centralizing role checks into a reusable composable or utility.
-- In the future, roles could be stored as enums or constants in a shared config file.
+## 📄 Pages Involved
+
+- `server/api/users/` — role assignment and updates  
+- `middleware/auth.ts` — route protection  
+- Pages with restricted actions:  
+  - `/donors`  
+  - `/donations`  
+  - `/grants`  
+  - `/users`
+
+---
+
+## 📝 Notes
+
+- Roles are currently static, defined per user record
+- Consider abstracting role checks into a reusable composable or helper function
+- Future improvement: define roles as enums/constants in a shared `roles.config.ts`
+- A full role-permission matrix could be implemented for flexibility

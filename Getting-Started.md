@@ -8,14 +8,11 @@
 
 **User installs the project dependencies using `npm install`.**
 
-**User creates a `.env` file with required environment variables.**  
-A sample `.env` entry is:
+**User creates a `.env` file inside the nuxt app folder with required environment variables.**  
 
 ```env
-DATABASE_URL="your_database_connection_string"
+DATABASE_URL="file:./mplf.db"
 ```
-
-*** Replace this with your actual database connection string
 
 **User runs the application locally using `npm run dev`.**
 

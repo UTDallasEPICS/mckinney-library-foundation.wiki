@@ -18,6 +18,13 @@ DATABASE_URL="file:./mplf.db"
 
 **User accesses the project at `http://localhost:3000` in a browser.**
 
+
+These commands might need to be ran too:
+npm install prisma --save-dev
+npm install @prisma/client
+
+As well as:
+npx prisma generate
 ---
 
 ### Pages involved:

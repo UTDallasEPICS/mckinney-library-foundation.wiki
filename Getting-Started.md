@@ -35,5 +35,5 @@ There are no role-based restrictions for getting started locally.
 
 ### Notes:
 - Node.js v18+ is required.
-- Ensure Prisma migrations have been applied if you’re working with a local database.
+- Ensure Prisma migrations have been applied if you’re working with a local database. (The migrations should already be up on github so there shouldn't be a need to run migrations again)
 - If issues occur with dependencies or the dev server, delete `node_modules` and `package-lock.json` and reinstall.

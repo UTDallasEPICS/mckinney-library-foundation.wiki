@@ -6,26 +6,25 @@
 
 **User navigates into the `mckinney-library-nuxt-app` directory.**
 
-**User installs the project dependencies using `npm install`.**
-
 **User creates a `.env` file inside the nuxt app folder with required environment variables.**  
 
 ```env
 DATABASE_URL="file:./mplf.db"
 ```
 
+**User installs the project dependencies using `npm install`.**
+
+**User installs the Prisma client using 'npm install @prisma/client'.**
+
+**User runs a Prisma generate using 'npx prisma generate'.**
+
 **User runs the application locally using `npm run dev`.**
 
 **User accesses the project at `http://localhost:3000` in a browser.**
 
 
-These commands might need to be ran too:
+This command might need to be ran too:
 `npm install prisma --save-dev`
-and
-`npm install @prisma/client`
-
-As well as:
-`npx prisma generate`
 ---
 
 ### Pages involved:

@@ -20,11 +20,12 @@ DATABASE_URL="file:./mplf.db"
 
 
 These commands might need to be ran too:
-npm install prisma --save-dev
-npm install @prisma/client
+`npm install prisma --save-dev`
+and
+`npm install @prisma/client`
 
 As well as:
-npx prisma generate
+`npx prisma generate`
 ---
 
 ### Pages involved:

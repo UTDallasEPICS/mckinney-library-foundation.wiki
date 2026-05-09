@@ -1,6 +1,6 @@
 # 📚 McKinney Library Foundation Project Wiki
 
-## As of May 2026, all information contained in this wiki should be considered out of date and potentially not accurate. Please consult the README instead.
+## 🚧 As of May 2026, all information contained in this wiki should be considered out of date and potentially not accurate. Please consult the README instead.
 
 
 Welcome to the official documentation for the **McKinney Library Foundation** project!
